@@ -53,7 +53,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "sedan",
       serviceNote: "ТО, АКПП и ходовая",
       fromPriceUzs: 180000,
-      imageUrl: "/images/cars/malibu.png",
+      imageUrl: "/images/cars/malibu.png?v=2",
     },
     {
       id: "car-tracker",
@@ -61,7 +61,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "crossover",
       serviceNote: "Турбомотор, ТО и 3D-развал",
       fromPriceUzs: 205000,
-      imageUrl: "/images/cars/tracker.png",
+      imageUrl: "/images/cars/tracker.png?v=2",
     },
     {
       id: "car-byd-song",
@@ -69,7 +69,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "ev",
       serviceNote: "Батарея SOH, редуктор и ТО",
       fromPriceUzs: 280000,
-      imageUrl: "/images/cars/byd-song.png",
+      imageUrl: "/images/cars/byd-song.png?v=2",
     },
     {
       id: "car-kia-k5",
@@ -77,7 +77,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "sedan",
       serviceNote: "Двигатель, диагностика и тормоза",
       fromPriceUzs: 180000,
-      imageUrl: "/images/cars/kia-k5.png",
+      imageUrl: "/images/cars/kia-k5.png?v=2",
     },
     {
       id: "car-tucson",
@@ -85,7 +85,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "crossover",
       serviceNote: "Подвеска, климат и полный привод",
       fromPriceUzs: 205000,
-      imageUrl: "/images/cars/tucson.png",
+      imageUrl: "/images/cars/tucson.png?v=2",
     },
     {
       id: "car-camry",
@@ -93,7 +93,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       carClass: "sedan",
       serviceNote: "Плановое ТО, ГРМ и рулевая",
       fromPriceUzs: 180000,
-      imageUrl: "/images/cars/camry.png",
+      imageUrl: "/images/cars/camry.png?v=2",
     },
   ],
   guarantees: [
