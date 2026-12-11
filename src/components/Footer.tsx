@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ contacts }: FooterProps) {
   return (
     <footer className="bg-[#EFEFED]">
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-8 pt-10 pb-24 lg:pb-20 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5">
             <span

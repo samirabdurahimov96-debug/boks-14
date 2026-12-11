@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
@@ -18,6 +18,12 @@ const NAV_ITEMS = [
 
 export function Header({ phoneWorkshop }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
     <header className="sticky top-0 z-40 h-16 bg-[#EFEFED] border-b border-[#16181A]/[0.09]">
@@ -83,13 +89,31 @@ export function Header({ phoneWorkshop }: HeaderProps) {
           aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
           className="md:hidden w-9 h-9 rounded-lg border border-[#16181A]/[0.12] bg-[#F8F8F6] text-[#16181A] inline-flex items-center justify-center hover:bg-[#E4E5E2] transition-colors duration-150"
         >
-          {mobileOpen ? (
-            <X size={18} strokeWidth={1.5} />
-          ) : (
-            <Menu size={18} strokeWidth={1.5} />
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={mobileOpen ? "close" : "menu"}
+              initial={{ opacity: 0, rotate: -45, scale: 0.85 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, rotate: 45, scale: 0.85 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center justify-center"
+            >
+              {mobileOpen ? (
+                <X size={18} strokeWidth={1.5} />
+              ) : (
+                <Menu size={18} strokeWidth={1.5} />
+              )}
+            </motion.span>
+          </AnimatePresence>
         </button>
       </div>
+
+      <motion.div
+        aria-hidden="true"
+        data-testid="scroll-progress-bar"
+        style={{ scaleX }}
+        className="h-[2px] w-full bg-[#1B4DFF] origin-left pointer-events-none"
+      />
 
       <AnimatePresence>
         {mobileOpen && (

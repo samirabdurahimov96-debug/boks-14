@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Clock, MapPin, Phone, Send } from "lucide-react";
 import {
   CAR_CLASS_MULTIPLIER,
@@ -16,6 +17,7 @@ interface BookingFeedbackFormProps {
   onCarClassChange: (next: CarClass) => void;
   prefilledSummary: string;
   prefilledTotalUzs: number;
+  transferPulseKey?: number;
   liveApi?: boolean;
 }
 
@@ -25,6 +27,7 @@ export function BookingFeedbackForm({
   onCarClassChange,
   prefilledSummary,
   prefilledTotalUzs,
+  transferPulseKey = 0,
   liveApi = false,
 }: BookingFeedbackFormProps) {
   const [name, setName] = useState("");
@@ -93,7 +96,8 @@ export function BookingFeedbackForm({
           phone: normalizedPhone,
           carModel: trimmedCar,
           carClass,
-          serviceSummary: serviceSummary.trim() || "Первичная консультация и осмотр",
+          serviceSummary:
+            serviceSummary.trim() || "Первичная консультация и осмотр",
           estimatedTotalUzs: Math.max(0, Math.round(estimatedTotalUzs)),
           comment: comment.trim(),
           source: "WEB",
@@ -136,7 +140,13 @@ export function BookingFeedbackForm({
         id="contacts"
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
       >
-        <div className="lg:col-span-5 space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 space-y-6"
+        >
           <div>
             <h2 className="text-[28px] lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-[#16181A]">
               Запись и обратная связь
@@ -198,35 +208,47 @@ export function BookingFeedbackForm({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="lg:col-span-7 bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-6 sm:p-8">
-          {submittedInfo && (
-            <div
-              data-testid="booking-success"
-              className="mb-6 p-4 rounded-xl bg-[#EFEFED] border border-[#1E6F4E]/30 flex items-start gap-3"
-            >
-              <CheckCircle2
-                size={18}
-                strokeWidth={1.5}
-                className="text-[#1E6F4E] shrink-0 mt-0.5"
-              />
-              <div className="text-[14px] text-[#16181A]">
-                <p className="font-medium">
-                  {submittedInfo.preview
-                    ? "Заявка проверена в режиме предпросмотра"
-                    : "Заявка принята в работу"}
-                </p>
-                <p className="mt-1 text-[#4B5057]">
-                  {submittedInfo.preview
-                    ? "После подключения базы Neon и бота на следующем этапе эта форма запишет заявку в админ-панель и отправит уведомление в Telegram"
-                    : submittedInfo.telegramDelivered
-                      ? "Заявка сохранена в админ-панель и отправлена мастеру в Telegram-бот."
-                      : "Заявка сохранена в админ-панель сервиса."}
-                </p>
-              </div>
-            </div>
-          )}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-6 sm:p-8"
+        >
+          <AnimatePresence>
+            {submittedInfo && (
+              <motion.div
+                data-testid="booking-success"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-6 p-4 rounded-xl bg-[#EFEFED] border border-[#1E6F4E]/30 flex items-start gap-3"
+              >
+                <CheckCircle2
+                  size={18}
+                  strokeWidth={1.5}
+                  className="text-[#1E6F4E] shrink-0 mt-0.5"
+                />
+                <div className="text-[14px] text-[#16181A]">
+                  <p className="font-medium">
+                    {submittedInfo.preview
+                      ? "Заявка проверена в режиме предпросмотра"
+                      : "Заявка принята в работу"}
+                  </p>
+                  <p className="mt-1 text-[#4B5057]">
+                    {submittedInfo.preview
+                      ? "После подключения базы Neon и бота на следующем этапе эта форма запишет заявку в админ-панель и отправит уведомление в Telegram"
+                      : submittedInfo.telegramDelivered
+                        ? "Заявка сохранена в админ-панель и отправлена мастеру в Telegram-бот."
+                        : "Заявка сохранена в админ-панель сервиса."}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -320,17 +342,33 @@ export function BookingFeedbackForm({
                   </span>
                 )}
               </div>
-              <input
-                id="booking-services"
-                type="text"
-                value={serviceSummary}
-                onChange={(e) => {
-                  setServiceSummary(e.target.value);
-                  if (!e.target.value.trim()) setEstimatedTotalUzs(0);
-                }}
-                placeholder="Замена масла, диагностика ходовой"
-                className="w-full h-11 px-3.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.12] text-[14px] text-[#16181A] placeholder:text-[#6F757D]"
-              />
+              <motion.div
+                key={transferPulseKey}
+                animate={
+                  transferPulseKey > 0
+                    ? {
+                        boxShadow: [
+                          "0 0 0 2px #1B4DFF",
+                          "0 0 0 0px rgba(27, 77, 255, 0)",
+                        ],
+                      }
+                    : undefined
+                }
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-lg"
+              >
+                <input
+                  id="booking-services"
+                  type="text"
+                  value={serviceSummary}
+                  onChange={(e) => {
+                    setServiceSummary(e.target.value);
+                    if (!e.target.value.trim()) setEstimatedTotalUzs(0);
+                  }}
+                  placeholder="Замена масла, диагностика ходовой"
+                  className="w-full h-11 px-3.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.12] text-[14px] text-[#16181A] placeholder:text-[#6F757D]"
+                />
+              </motion.div>
             </div>
 
             <div>
@@ -350,14 +388,20 @@ export function BookingFeedbackForm({
               />
             </div>
 
-            {error && (
-              <p
-                role="alert"
-                className="text-[13px] text-[#B4232A] font-medium"
-              >
-                {error}
-              </p>
-            )}
+            <AnimatePresence>
+              {error && (
+                <motion.p
+                  role="alert"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-[13px] text-[#B4232A] font-medium"
+                >
+                  {error}
+                </motion.p>
+              )}
+            </AnimatePresence>
 
             <button
               type="submit"
@@ -367,7 +411,7 @@ export function BookingFeedbackForm({
               {submitting ? "Отправка заявки" : "Отправить заявку в цех"}
             </button>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

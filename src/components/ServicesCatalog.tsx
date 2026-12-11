@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, motion } from "motion/react";
+import { AnimatePresence, animate, motion } from "motion/react";
 import { Check, Clock, Plus, ShieldCheck, X } from "lucide-react";
 import {
   CAR_CLASS_MULTIPLIER,
@@ -33,7 +33,7 @@ function AnimatedUzsCounter({ value }: { value: number }) {
     const startValue = prevValueRef.current;
     prevValueRef.current = value;
     const controls = animate(startValue, value, {
-      duration: 0.3,
+      duration: 0.32,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setDisplayValue(Math.round(latest)),
     });
@@ -134,13 +134,22 @@ export function ServicesCatalog({
                 key={cls}
                 type="button"
                 onClick={() => onCarClassChange(cls)}
-                className={`h-9 px-3.5 rounded-lg text-[13px] font-medium transition-colors duration-150 ease-workshop ${
+                className={`relative h-9 px-3.5 rounded-lg text-[13px] font-medium transition-colors duration-150 ease-workshop ${
                   active
-                    ? "bg-[#F8F8F6] text-[#16181A] border border-[#16181A]/[0.09]"
+                    ? "text-[#16181A]"
                     : "text-[#4B5057] hover:text-[#16181A]"
                 }`}
               >
-                {CAR_CLASS_MULTIPLIER[cls].shortLabel}
+                {active && (
+                  <motion.span
+                    layoutId="car-class-indicator"
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 rounded-lg bg-[#F8F8F6] border border-[#16181A]/[0.09]"
+                  />
+                )}
+                <span className="relative z-10">
+                  {CAR_CLASS_MULTIPLIER[cls].shortLabel}
+                </span>
               </button>
             );
           })}
@@ -175,15 +184,25 @@ export function ServicesCatalog({
       </div>
 
       <div className="mt-8 flex flex-col lg:flex-row items-start gap-8">
-        <div className="w-full flex-1 bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl divide-y divide-[#16181A]/[0.08] overflow-hidden">
-          {visibleServices.map((srv) => {
+        <div
+          key={activeCategoryId}
+          className="w-full flex-1 bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl divide-y divide-[#16181A]/[0.08] overflow-hidden"
+        >
+          {visibleServices.map((srv, idx) => {
             const adjustedPrice = adjustPriceForCarClass(srv.priceUzs, carClass);
             const isSelected = selectedSet.has(srv.id);
 
             return (
-              <div
+              <motion.div
                 key={srv.id}
                 data-testid={`service-row-${srv.slug}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(idx * 0.03, 0.18),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={`p-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-150 ease-workshop ${
                   isSelected ? "bg-[#E4E5E2]/65" : "hover:bg-[#EFEFED]/60"
                 }`}
@@ -215,9 +234,15 @@ export function ServicesCatalog({
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                  <span className="font-mono text-[16px] font-medium text-[#16181A] tabular-nums min-w-[120px] sm:text-right">
+                  <motion.span
+                    key={`${srv.id}-${adjustedPrice}`}
+                    initial={{ opacity: 0.45, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="font-mono text-[16px] font-medium text-[#16181A] tabular-nums min-w-[120px] sm:text-right"
+                  >
                     {formatUzs(adjustedPrice)}
-                  </span>
+                  </motion.span>
 
                   <button
                     type="button"
@@ -242,7 +267,7 @@ export function ServicesCatalog({
                     )}
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -277,30 +302,37 @@ export function ServicesCatalog({
               Отметьте нужные работы в списке слева, чтобы рассчитать ориентировочную стоимость в сумах.
             </p>
           ) : (
-            <ul className="py-4 space-y-2.5 max-h-[260px] overflow-y-auto">
-              {selectedServices.map((srv) => (
-                <li
-                  key={srv.id}
-                  className="p-2.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.06] flex items-start justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <p className="text-[13px] font-medium text-[#16181A] leading-snug">
-                      {srv.name}
-                    </p>
-                    <p className="mt-1 font-mono text-[12px] text-[#4B5057] tabular-nums">
-                      {formatUzs(adjustPriceForCarClass(srv.priceUzs, carClass))}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onToggleService(srv.id)}
-                    aria-label={`Удалить ${srv.name}`}
-                    className="w-7 h-7 rounded-md text-[#6F757D] hover:text-[#16181A] hover:bg-[#E4E5E2] inline-flex items-center justify-center shrink-0 transition-colors"
+            <ul className="py-4 space-y-2.5 max-h-[260px] overflow-y-auto overflow-x-hidden">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {selectedServices.map((srv) => (
+                  <motion.li
+                    key={srv.id}
+                    layout
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: 12 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="p-2.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.06] flex items-start justify-between gap-2"
                   >
-                    <X size={15} strokeWidth={1.5} />
-                  </button>
-                </li>
-              ))}
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-medium text-[#16181A] leading-snug">
+                        {srv.name}
+                      </p>
+                      <p className="mt-1 font-mono text-[12px] text-[#4B5057] tabular-nums">
+                        {formatUzs(adjustPriceForCarClass(srv.priceUzs, carClass))}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onToggleService(srv.id)}
+                      aria-label={`Удалить ${srv.name}`}
+                      className="w-7 h-7 rounded-md text-[#6F757D] hover:text-[#16181A] hover:bg-[#E4E5E2] inline-flex items-center justify-center shrink-0 transition-colors"
+                    >
+                      <X size={15} strokeWidth={1.5} />
+                    </button>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ul>
           )}
 

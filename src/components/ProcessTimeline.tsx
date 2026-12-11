@@ -45,28 +45,32 @@ export function ProcessTimeline() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.from(".process-line", {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 0.75,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: root,
-          start: "top 85%",
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        ".process-progress-bar",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          transformOrigin: "left center",
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 78%",
+            end: "bottom 55%",
+            scrub: 0.5,
+          },
+        }
+      );
 
       gsap.from(".process-step", {
-        y: 12,
+        y: 20,
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.08,
+        duration: 0.55,
+        stagger: 0.09,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: root,
-          start: "top 85%",
+          start: "top 84%",
           once: true,
         },
       });
@@ -93,8 +97,10 @@ export function ProcessTimeline() {
       <div className="mt-10 relative">
         <div
           aria-hidden="true"
-          className="process-line hidden lg:block h-px w-full bg-[#16181A]/[0.18] mb-8"
-        />
+          className="hidden lg:block relative h-px w-full bg-[#16181A]/[0.12] mb-8 overflow-hidden"
+        >
+          <div className="process-progress-bar absolute inset-0 bg-[#1B4DFF] origin-left" />
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map((step) => (

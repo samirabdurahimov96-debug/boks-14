@@ -285,8 +285,11 @@ export function AiAssistantWidget({
               {messages.map((msg) => {
                 const isUser = msg.role === "USER";
                 return (
-                  <div
+                  <motion.div
                     key={msg.id}
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                     className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                   >
                     <div
@@ -303,21 +306,28 @@ export function AiAssistantWidget({
                         {msg.sourceLabel}
                       </span>
                     )}
-                  </div>
+                  </motion.div>
                 );
               })}
 
               {!hasUserMessages && (
                 <div className="pt-2 flex flex-wrap gap-2">
-                  {SUGGESTED_QUESTIONS.map((q) => (
-                    <button
+                  {SUGGESTED_QUESTIONS.map((q, idx) => (
+                    <motion.button
                       key={q}
                       type="button"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.22,
+                        delay: idx * 0.04,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       onClick={() => void sendMessage(q)}
-                      className="text-left px-3 py-1.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.09] text-[12px] text-[#16181A] hover:bg-[#E4E5E2] transition-colors duration-150"
+                      className="text-left px-3 py-1.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.09] text-[12px] text-[#16181A] hover:bg-[#E4E5E2] active:scale-[0.98] transition-[background-color,transform] duration-150"
                     >
                       {q}
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               )}
@@ -372,11 +382,40 @@ export function AiAssistantWidget({
         aria-expanded={open}
         className="h-12 px-4 rounded-xl bg-[#16181A] text-[#F8F8F6] border border-[#16181A] shadow-[0_8px_24px_rgba(22,24,26,0.16)] inline-flex items-center gap-2.5 text-[14px] font-medium hover:bg-[#232629] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-workshop"
       >
-        <span
-          aria-hidden="true"
-          className="w-1.5 h-1.5 rounded-full bg-[#1E6F4E] shrink-0"
-        />
-        <MessageSquare size={18} strokeWidth={1.5} />
+        <span className="relative flex items-center justify-center w-2 h-2 shrink-0">
+          {!open && (
+            <motion.span
+              aria-hidden="true"
+              animate={{ scale: [1, 2.2], opacity: [0.45, 0] }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                ease: "easeOut",
+              }}
+              className="absolute inset-0 rounded-full bg-[#1E6F4E]"
+            />
+          )}
+          <span
+            aria-hidden="true"
+            className="relative w-1.5 h-1.5 rounded-full bg-[#1E6F4E]"
+          />
+        </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={open ? "close-icon" : "open-icon"}
+            initial={{ opacity: 0, rotate: -20, scale: 0.9 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: 20, scale: 0.9 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center justify-center"
+          >
+            {open ? (
+              <X size={18} strokeWidth={1.5} />
+            ) : (
+              <MessageSquare size={18} strokeWidth={1.5} />
+            )}
+          </motion.span>
+        </AnimatePresence>
         <span>{open ? "Свернуть чат" : "Консультант цеха"}</span>
       </button>
     </div>

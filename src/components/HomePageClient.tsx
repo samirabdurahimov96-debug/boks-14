@@ -25,6 +25,7 @@ export function HomePageClient({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bookingSummary, setBookingSummary] = useState("");
   const [bookingTotalUzs, setBookingTotalUzs] = useState(0);
+  const [transferPulseKey, setTransferPulseKey] = useState(0);
 
   const handleToggleService = (serviceId: string) => {
     setSelectedIds((prev) =>
@@ -44,12 +45,14 @@ export function HomePageClient({
   const handleTransferToBooking = (summaryText: string, totalUzs: number) => {
     setBookingSummary(summaryText);
     setBookingTotalUzs(totalUzs);
+    setTransferPulseKey((k) => k + 1);
     scrollToBooking();
   };
 
   const handleSelectPromo = (promoTitle: string, priceUzs: number) => {
     setBookingSummary(`${promoTitle} (${formatUzs(priceUzs)})`);
     setBookingTotalUzs(priceUzs);
+    setTransferPulseKey((k) => k + 1);
     scrollToBooking();
   };
 
@@ -84,6 +87,7 @@ export function HomePageClient({
           onCarClassChange={setCarClass}
           prefilledSummary={bookingSummary}
           prefilledTotalUzs={bookingTotalUzs}
+          transferPulseKey={transferPulseKey}
           liveApi={liveApi}
         />
       </main>
