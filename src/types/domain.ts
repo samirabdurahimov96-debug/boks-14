@@ -110,10 +110,20 @@ export interface AiConfigDTO {
   systemToneNote: string;
 }
 
+export interface CarModelCard {
+  id: string;
+  model: string;
+  carClass: CarClass;
+  serviceNote: string;
+  fromPriceUzs: number;
+  imageUrl: string;
+}
+
 export interface SiteContent {
   hero: HeroContent;
   contacts: ContactInfo;
   bays: BayStatusItem[];
+  carModels: CarModelCard[];
   guarantees: GuaranteeItem[];
   promos: PromoOffer[];
   categories: ServiceCategoryDTO[];

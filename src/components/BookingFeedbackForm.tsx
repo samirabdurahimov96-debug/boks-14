@@ -15,6 +15,7 @@ interface BookingFeedbackFormProps {
   contacts: ContactInfo;
   carClass: CarClass;
   onCarClassChange: (next: CarClass) => void;
+  prefilledCarModel?: string;
   prefilledSummary: string;
   prefilledTotalUzs: number;
   transferPulseKey?: number;
@@ -25,6 +26,7 @@ export function BookingFeedbackForm({
   contacts,
   carClass,
   onCarClassChange,
+  prefilledCarModel = "",
   prefilledSummary,
   prefilledTotalUzs,
   transferPulseKey = 0,
@@ -32,7 +34,7 @@ export function BookingFeedbackForm({
 }: BookingFeedbackFormProps) {
   const [name, setName] = useState("");
   const [phoneInput, setPhoneInput] = useState("");
-  const [carModel, setCarModel] = useState("");
+  const [carModel, setCarModel] = useState(prefilledCarModel);
   const [serviceSummary, setServiceSummary] = useState(prefilledSummary);
   const [estimatedTotalUzs, setEstimatedTotalUzs] = useState(prefilledTotalUzs);
   const [comment, setComment] = useState("");
@@ -43,6 +45,12 @@ export function BookingFeedbackForm({
     telegramDelivered: boolean;
     preview: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    if (prefilledCarModel) {
+      setCarModel(prefilledCarModel);
+    }
+  }, [prefilledCarModel]);
 
   useEffect(() => {
     setServiceSummary(prefilledSummary);

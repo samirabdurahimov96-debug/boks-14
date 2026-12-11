@@ -10,6 +10,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
+  { href: "#models", label: "Модели" },
   { href: "#services", label: "Услуги" },
   { href: "#calculator", label: "Калькулятор" },
   { href: "#process", label: "Этапы работ" },

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+import { CarModelsSection } from "@/components/CarModelsSection";
 import { ServicesCatalog } from "@/components/ServicesCatalog";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { WorkshopSection } from "@/components/WorkshopSection";
@@ -10,7 +11,7 @@ import { BookingFeedbackForm } from "@/components/BookingFeedbackForm";
 import { AiAssistantWidget } from "@/components/AiAssistantWidget";
 import { Footer } from "@/components/Footer";
 import { formatUzs } from "@/lib/format";
-import type { CarClass, SiteContent } from "@/types/domain";
+import type { CarClass, CarModelCard, SiteContent } from "@/types/domain";
 
 interface HomePageClientProps {
   content: SiteContent;
@@ -22,6 +23,8 @@ export function HomePageClient({
   liveApi = false,
 }: HomePageClientProps) {
   const [carClass, setCarClass] = useState<CarClass>("sedan");
+  const [selectedModelId, setSelectedModelId] = useState<string | null>(null);
+  const [prefilledCarModel, setPrefilledCarModel] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bookingSummary, setBookingSummary] = useState("");
   const [bookingTotalUzs, setBookingTotalUzs] = useState(0);
@@ -35,25 +38,33 @@ export function HomePageClient({
     );
   };
 
-  const scrollToBooking = () => {
-    const el = document.getElementById("booking");
+  const scrollToElement = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const handleSelectModel = (card: CarModelCard) => {
+    setSelectedModelId(card.id);
+    setCarClass(card.carClass);
+    setPrefilledCarModel(card.model);
+    setTransferPulseKey((k) => k + 1);
+    scrollToElement("services");
   };
 
   const handleTransferToBooking = (summaryText: string, totalUzs: number) => {
     setBookingSummary(summaryText);
     setBookingTotalUzs(totalUzs);
     setTransferPulseKey((k) => k + 1);
-    scrollToBooking();
+    scrollToElement("booking");
   };
 
   const handleSelectPromo = (promoTitle: string, priceUzs: number) => {
     setBookingSummary(`${promoTitle} (${formatUzs(priceUzs)})`);
     setBookingTotalUzs(priceUzs);
     setTransferPulseKey((k) => k + 1);
-    scrollToBooking();
+    scrollToElement("booking");
   };
 
   return (
@@ -62,6 +73,12 @@ export function HomePageClient({
 
       <main className="flex-1">
         <HeroSection hero={content.hero} bays={content.bays} />
+
+        <CarModelsSection
+          models={content.carModels}
+          selectedModelId={selectedModelId}
+          onSelectModel={handleSelectModel}
+        />
 
         <ServicesCatalog
           categories={content.categories}
@@ -85,6 +102,7 @@ export function HomePageClient({
           contacts={content.contacts}
           carClass={carClass}
           onCarClassChange={setCarClass}
+          prefilledCarModel={prefilledCarModel}
           prefilledSummary={bookingSummary}
           prefilledTotalUzs={bookingTotalUzs}
           transferPulseKey={transferPulseKey}
