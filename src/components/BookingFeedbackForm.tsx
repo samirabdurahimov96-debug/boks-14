@@ -309,7 +309,7 @@ export function BookingFeedbackForm({
                   type="text"
                   value={carModel}
                   onChange={(e) => setCarModel(e.target.value)}
-                  placeholder="Chevrolet Malibu 2"
+                  placeholder="BMW X5 G05 / Mercedes-Benz E 350"
                   className="w-full h-11 px-3.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.12] text-[14px] text-[#16181A] placeholder:text-[#6F757D]"
                 />
               </div>

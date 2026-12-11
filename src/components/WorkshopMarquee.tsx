@@ -1,16 +1,16 @@
 "use client";
 
 const MARQUEE_ITEMS = [
-  "Chevrolet",
-  "BYD",
-  "Kia",
-  "Hyundai",
-  "Toyota",
-  "Диагностика OBD-II",
+  "BMW",
+  "Mercedes-Benz",
+  "Диагностика ISTA",
+  "Диагностика XENTRY",
+  "АКПП ZF и 9G-Tronic",
+  "Пневмоподвеска AIRMATIC",
   "3D развал-схождение",
   "Фиксированная смета в сумах",
   "Гарантия 12 месяцев",
-  "Пост для EV и гибридов",
+  "Обслуживание BMW i и Mercedes-EQ",
 ];
 
 export function WorkshopMarquee() {

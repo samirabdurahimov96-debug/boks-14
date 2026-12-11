@@ -116,7 +116,7 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
             aria-label="Видео работы диагностического и ремонтного цеха Бокс 14"
             className="hero-photo w-full h-full object-cover object-right"
           >
-            <source src="/videos/hero-workshop.mp4" type="video/mp4" />
+            <source src="/videos/hero-workshop.mp4?v=2" type="video/mp4" />
           </video>
         </div>
         <div
@@ -182,7 +182,7 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
             aria-label="Видео работы цеха Бокс 14"
             className="w-full h-full object-cover object-center"
           >
-            <source src="/videos/hero-workshop.mp4" type="video/mp4" />
+            <source src="/videos/hero-workshop.mp4?v=2" type="video/mp4" />
           </video>
         </div>
 

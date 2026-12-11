@@ -1,23 +1,20 @@
 # PROJECT_STATE — Чекпоинт состояния проекта «Бокс 14»
 
-Последнее обновление: добавлен стиль карточек, 3D-наклон/блик, фильтр моделей, бегущая строка и счётчики цеха.
+Последнее обновление: перевод витрины и медиа на профиль BMW и Mercedes-Benz.
 
 ## 1. Окружение и репозитории
 - **Путь проекта:** `d:\с\boks-14`
 - **Ветка Git:** `main`
 - **Локальные скиллы:** `.agents/skills/unslop`, `.agents/skills/frontend-design`, `.agents/skills/ffmpeg-skill`, `.agents/skills/21st`, `.agents/skills/21st-registry`
-- **Установленные инструменты:** `yt-dlp` (`2026.12.06`), `ffmpeg` / `ffprobe` `n8.1.4`, `clsx`, `tailwind-merge`, `components.json`.
 - **GitHub:** `https://github.com/samirabdurahimov96-debug/boks-14` (`origin -> main`).
 - **Neon PostgreSQL (через `neonctl`):** ожидает подтверждения пользователя на Этап 3.
-- **21st.dev:** требует авторизацию при скачивании компонентов.
 
 ## 2. Текущий статус этапов
 - Этап 1: завершён (`bf71526`).
-- Этап 2 (визуальная часть): завершён, включая:
-  - Hero-видео (`public/videos/hero-workshop.mp4`, 720p, 0 аудио, 4.71 MiB) + разгруженный первый экран.
-  - `WorkshopMarquee.tsx`: бегущая лента специализации цеха под Hero.
-  - `CarModelsSection.tsx`: 6 стилизованных карточек (`01`–`06`, 3D-наклон, металлический блик, кобальтовая полоса при наведении, фильтр `Все / Седан / Кроссовер / Электро / гибрид`).
-  - `ServicesCatalog.tsx`, `ProcessTimeline.tsx`, `WorkshopSection.tsx`: левая полоса выбора, морф иконок, кобальтовые индексы `01`–`04`, счётчики `4 / 12 мес / 28`, карточки гарантий с иконками.
+- Этап 2 (визуальная часть): завершён, сфокусирован под BMW и Mercedes-Benz:
+  - Hero-видео (`public/videos/hero-workshop.mp4`, 19.92 с, `1280×720`, `25 fps`, H.264 High, `0` аудиопотоков, `4.77 MiB`): нарезка BMW + Mercedes-Benz Service через `yt-dlp` и `ffmpeg-skill` (`cut.py`, `join.py`, `audio.py --mute`, `export.py --max-mb 4.9`).
+  - 6 реальных фото в `public/images/cars/`: `bmw-5.jpg`, `bmw-x5.jpg`, `bmw-ix.jpg`, `mb-e-class.jpg`, `mb-gle.jpg`, `mb-eqe.jpg`.
+  - Обновлены `default-content.ts` (цены в сумах, BMW ISTA / Mercedes-Benz XENTRY в Q&A), `WorkshopMarquee.tsx`, `BookingFeedbackForm.tsx`, `AiAssistantWidget.tsx`.
 - Этапы 3–7: ожидают подтверждения пользователя перед началом каждого этапа.
 
 ## 3. Памятка по лимиту токенов
