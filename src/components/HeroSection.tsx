@@ -20,6 +20,8 @@ const BAY_DOT_COLOR: Record<BayStatusItem["status"], string> = {
 
 export function HeroSection({ hero, bays }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const desktopVideoRef = useRef<HTMLVideoElement | null>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -29,7 +31,12 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+
+    if (prefersReduced) {
+      desktopVideoRef.current?.pause();
+      mobileVideoRef.current?.pause();
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -98,19 +105,26 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
     >
       <div className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden">
         <div className="hero-photo-scrub w-full h-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={hero.imageUrl}
-            alt="Автомобиль на гидравлическом подъёмнике в светлом бетонном цехе Бокс 14"
+          <video
+            ref={desktopVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={hero.imageUrl}
+            aria-label="Видео работы диагностического и ремонтного цеха Бокс 14"
             className="hero-photo w-full h-full object-cover object-right"
-          />
+          >
+            <source src="/videos/hero-workshop.mp4" type="video/mp4" />
+          </video>
         </div>
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #EFEFED 0%, #EFEFED 38%, rgba(239,239,237,0.88) 50%, rgba(239,239,237,0.08) 72%, rgba(239,239,237,0) 100%)",
+              "linear-gradient(90deg, #EFEFED 0%, #EFEFED 40%, rgba(239,239,237,0.88) 54%, rgba(239,239,237,0.22) 78%, rgba(239,239,237,0.08) 100%)",
           }}
         />
         <div
@@ -118,7 +132,7 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
           className="absolute inset-x-0 bottom-0 h-28"
           style={{
             background:
-              "linear-gradient(180deg, rgba(239,239,237,0) 0%, rgba(239,239,237,0.88) 100%)",
+              "linear-gradient(180deg, rgba(239,239,237,0) 0%, rgba(239,239,237,0.9) 100%)",
           }}
         />
       </div>
@@ -157,12 +171,19 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
         </div>
 
         <div className="lg:hidden rounded-2xl overflow-hidden border border-[#16181A]/[0.09] bg-[#E4E5E2] aspect-[16/9]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={hero.imageUrl}
-            alt="Подъёмник в бетонном цехе Бокс 14"
-            className="w-full h-full object-cover object-right"
-          />
+          <video
+            ref={mobileVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={hero.imageUrl}
+            aria-label="Видео работы цеха Бокс 14"
+            className="w-full h-full object-cover object-center"
+          >
+            <source src="/videos/hero-workshop.mp4" type="video/mp4" />
+          </video>
         </div>
 
         <div
