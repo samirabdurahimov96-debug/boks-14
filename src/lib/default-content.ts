@@ -2,9 +2,9 @@ import type { QaEntryDTO, SiteContent } from "@/types/domain";
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: {
-    title: "Точный ремонт и диагностика авто в Ташкенте",
+    title: "Точный сервис авто в Ташкенте",
     subtitle:
-      "Фиксированная смета в сумах до начала работ. Обслуживаем Chevrolet, Kia, Hyundai, BYD и Toyota на ул. Кичик Халка Йули, 14",
+      "Диагностика и ремонт с фиксированной сметой в сумах до начала работ",
     primaryCta: "Записаться на диагностику",
     secondaryCta: "Рассчитать стоимость",
     imageUrl: "/images/hero-bay.png",

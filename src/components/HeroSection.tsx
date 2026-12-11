@@ -124,32 +124,32 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #EFEFED 0%, #EFEFED 40%, rgba(239,239,237,0.88) 54%, rgba(239,239,237,0.22) 78%, rgba(239,239,237,0.08) 100%)",
+              "linear-gradient(90deg, #EFEFED 0%, #EFEFED 34%, rgba(239,239,237,0.84) 48%, rgba(239,239,237,0.12) 70%, rgba(239,239,237,0) 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28"
+          className="absolute inset-x-0 bottom-0 h-32"
           style={{
             background:
-              "linear-gradient(180deg, rgba(239,239,237,0) 0%, rgba(239,239,237,0.9) 100%)",
+              "linear-gradient(180deg, rgba(239,239,237,0) 0%, rgba(239,239,237,0.72) 52%, #EFEFED 100%)",
           }}
         />
       </div>
 
-      <div className="relative max-w-[1360px] mx-auto px-6 lg:px-8 pt-12 pb-8 lg:pt-24 lg:pb-10 min-h-[calc(100vh-64px)] lg:min-h-[680px] flex flex-col justify-between gap-10">
-        <div className="max-w-[600px]">
+      <div className="relative max-w-[1360px] mx-auto px-6 lg:px-8 pt-10 pb-8 lg:pt-12 lg:pb-10 min-h-[calc(100vh-64px)] lg:min-h-[760px] flex flex-col justify-between gap-10">
+        <div className="flex-1 flex flex-col justify-center py-14 lg:py-24 max-w-[540px]">
           <div className="overflow-hidden">
-            <h1 className="hero-title-reveal text-[36px] sm:text-[44px] lg:text-[56px] leading-[1.06] tracking-[-0.025em] font-medium text-[#16181A]">
+            <h1 className="hero-title-reveal text-[36px] sm:text-[44px] lg:text-[52px] leading-[1.08] tracking-[-0.025em] font-medium text-[#16181A] max-w-[14ch]">
               {hero.title}
             </h1>
           </div>
 
-          <p className="hero-stagger mt-5 text-[17px] lg:text-[18px] leading-[1.55] text-[#4B5057] max-w-[34rem]">
+          <p className="hero-stagger mt-6 text-[17px] leading-[1.6] text-[#4B5057] max-w-[28rem]">
             {hero.subtitle}
           </p>
 
-          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3">
+          <div className="hero-stagger mt-10 flex flex-wrap items-center gap-3">
             <a
               href="#booking"
               className="group h-12 px-6 rounded-[10px] bg-[#1B4DFF] text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#143CD4] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-workshop"
@@ -188,12 +188,12 @@ export function HeroSection({ hero, bays }: HeroSectionProps) {
 
         <div
           data-testid="bay-status-bar"
-          className="hero-bays bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-3 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+          className="hero-bays border-t border-[#16181A]/[0.1] pt-5 pb-2 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3"
         >
           {bays.map((bay) => (
             <div
               key={bay.id}
-              className="px-3 py-2.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.06] flex items-center justify-between gap-2"
+              className="flex items-center justify-between gap-3 py-1"
             >
               <span className="font-mono text-[12px] text-[#6F757D] tabular-nums">
                 {bay.label}
