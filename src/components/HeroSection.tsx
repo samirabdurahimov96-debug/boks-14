@@ -1,0 +1,151 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import type { BayStatusItem, HeroContent } from "@/types/domain";
+
+interface HeroSectionProps {
+  hero: HeroContent;
+  bays: BayStatusItem[];
+}
+
+const BAY_DOT_COLOR: Record<BayStatusItem["status"], string> = {
+  free: "bg-[#1E6F4E]",
+  busy: "bg-[#A8541A]",
+  diagnostics: "bg-[#1B4DFF]",
+};
+
+export function HeroSection({ hero, bays }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-photo", {
+        scale: 1.03,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+
+      gsap.from(".hero-stagger", {
+        y: 14,
+        opacity: 0,
+        duration: 0.48,
+        stagger: 0.06,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+
+      gsap.from(".hero-bays", {
+        y: 12,
+        opacity: 0,
+        duration: 0.45,
+        delay: 0.16,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      className="relative bg-[#EFEFED] border-b border-[#16181A]/[0.09] overflow-hidden"
+    >
+      <div className="hidden lg:block absolute inset-0 pointer-events-none">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={hero.imageUrl}
+          alt="Автомобиль на гидравлическом подъёмнике в светлом бетонном цехе Бокс 14"
+          className="hero-photo w-full h-full object-cover object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #EFEFED 0%, #EFEFED 38%, rgba(239,239,237,0.88) 50%, rgba(239,239,237,0.08) 72%, rgba(239,239,237,0) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(239,239,237,0) 0%, rgba(239,239,237,0.88) 100%)",
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-[1360px] mx-auto px-6 lg:px-8 pt-12 pb-8 lg:pt-24 lg:pb-10 min-h-[calc(100vh-64px)] lg:min-h-[680px] flex flex-col justify-between gap-10">
+        <div className="max-w-[600px]">
+          <h1 className="hero-stagger text-[36px] sm:text-[44px] lg:text-[56px] leading-[1.06] tracking-[-0.025em] font-medium text-[#16181A]">
+            {hero.title}
+          </h1>
+
+          <p className="hero-stagger mt-5 text-[17px] lg:text-[18px] leading-[1.55] text-[#4B5057] max-w-[34rem]">
+            {hero.subtitle}
+          </p>
+
+          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#booking"
+              className="h-12 px-6 rounded-[10px] bg-[#1B4DFF] text-white text-[15px] font-medium inline-flex items-center justify-center hover:bg-[#143CD4] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-workshop"
+            >
+              {hero.primaryCta}
+            </a>
+            <a
+              href="#services"
+              className="h-12 px-6 rounded-[10px] bg-[#F8F8F6] text-[#16181A] border border-[#16181A]/[0.12] text-[15px] font-medium inline-flex items-center justify-center hover:bg-[#E4E5E2] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-workshop"
+            >
+              {hero.secondaryCta}
+            </a>
+          </div>
+        </div>
+
+        <div className="lg:hidden rounded-2xl overflow-hidden border border-[#16181A]/[0.09] bg-[#E4E5E2] aspect-[16/9]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={hero.imageUrl}
+            alt="Подъёмник в бетонном цехе Бокс 14"
+            className="w-full h-full object-cover object-right"
+          />
+        </div>
+
+        <div
+          data-testid="bay-status-bar"
+          className="hero-bays bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-3 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+        >
+          {bays.map((bay) => (
+            <div
+              key={bay.id}
+              className="px-3 py-2.5 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.06] flex items-center justify-between gap-2"
+            >
+              <span className="font-mono text-[12px] text-[#6F757D] tabular-nums">
+                {bay.label}
+              </span>
+              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#16181A] tabular-nums">
+                <span
+                  aria-hidden="true"
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${BAY_DOT_COLOR[bay.status]}`}
+                />
+                {bay.statusText}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

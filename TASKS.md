@@ -13,12 +13,12 @@
 - [x] 1.5. Проверить статус GitHub CLI / remotes после Этапа 1, создать отдельный репозиторий `boks-14`, зафиксировать коммит и загрузить на GitHub.
 
 ## Этап 2. Визуальная часть (первой): дизайн-система, студийные фото, GSAP + Motion и UI ассистента
-- [ ] 2.1. Сгенерировать 3 реалистичные дневные фотографии цеха (`public/images/hero-bay.png`, `diagnostics-bay.png`, `chassis-service.png`) в единой светло-бетонной палитре.
-- [ ] 2.2. Настроить дизайн-систему в `src/app/layout.tsx` (`Golos Text` + `JetBrains Mono`) и `src/app/globals.css` (палитра «Бетон и кобальт цеха», `tabular-nums`, `prefers-reduced-motion`, токены `unslop`).
-- [ ] 2.3. Реализовать утилиты форматирования цен в Узбекских сумах (`сум`) и узбекских номеров `+998 (XX) XXX-XX-XX` в `src/lib/format.ts`, типы в `src/types/domain.ts` и стартовые данные в `src/lib/default-content.ts`.
-- [ ] 2.4. Сверстать и анимировать компоненты витрины с GSAP + Motion: `Header.tsx`, `HeroSection.tsx` (входная хореография + живая полоса 4 постов), `ServicesCatalog.tsx` (каталог + калькулятор в сумах с твином суммы и `layoutId`), `ProcessTimeline.tsx` (GSAP `ScrollTrigger`), `WorkshopSection.tsx` (гарантии, фото, акции), `BookingFeedbackForm.tsx` (маска `+998`), `Footer.tsx`.
-- [ ] 2.5. Сверстать зафиксированный снизу справа виджет ИИ-ассистента `AiAssistantWidget.tsx` (открытие/закрытие на `Motion`, быстрые подсказки, индикатор источника ответа, временный локальный предпросмотр до подключения Neon).
-- [ ] 2.6. Провести аудит всех экранов по чеклисту `unslop`, пройти `lint`, `typecheck`, `build`, зафиксировать коммит Этапа 2 и загрузить в GitHub.
+- [x] 2.1. Сгенерировать 3 реалистичные дневные фотографии цеха (`public/images/hero-bay.png`, `diagnostics-bay.png`, `chassis-service.png`) в единой светло-бетонной палитре.
+- [x] 2.2. Настроить дизайн-систему в `src/app/layout.tsx` (`Golos Text` + `JetBrains Mono`) и `src/app/globals.css` (палитра «Бетон и кобальт цеха», `tabular-nums`, `prefers-reduced-motion`, токены `unslop`).
+- [x] 2.3. Реализовать утилиты форматирования цен в Узбекских сумах (`сум`) и узбекских номеров `+998 (XX) XXX-XX-XX` в `src/lib/format.ts`, типы в `src/types/domain.ts` и стартовые данные в `src/lib/default-content.ts`.
+- [x] 2.4. Сверстать и анимировать компоненты витрины с GSAP + Motion: `Header.tsx`, `HeroSection.tsx` (входная хореография + живая полоса 4 постов), `ServicesCatalog.tsx` (каталог + калькулятор в сумах с твином суммы и `layoutId`), `ProcessTimeline.tsx` (GSAP `ScrollTrigger`), `WorkshopSection.tsx` (гарантии, фото, акции), `BookingFeedbackForm.tsx` (маска `+998`), `Footer.tsx`.
+- [x] 2.5. Сверстать зафиксированный снизу справа виджет ИИ-ассистента `AiAssistantWidget.tsx` (открытие/закрытие на `Motion`, быстрые подсказки, индикатор источника ответа, временный локальный предпросмотр до подключения Neon).
+- [x] 2.6. Провести аудит всех экранов по чеклисту `unslop`, пройти `lint`, `typecheck`, `build`, зафиксировать коммит Этапа 2 и загрузить в GitHub.
 
 ## Этап 3. База данных Neon PostgreSQL (через Neon CLI), Prisma и живой контент
 - [ ] 3.1. Через Neon CLI (`npx.cmd neonctl`) создать/подключить проект Neon PostgreSQL, получить `DATABASE_URL` и `DIRECT_URL` в `.env`.
