@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
+import { WorkshopMarquee } from "@/components/WorkshopMarquee";
 import { CarModelsSection } from "@/components/CarModelsSection";
 import { ServicesCatalog } from "@/components/ServicesCatalog";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
@@ -73,6 +74,8 @@ export function HomePageClient({
 
       <main className="flex-1">
         <HeroSection hero={content.hero} bays={content.bays} />
+
+        <WorkshopMarquee />
 
         <CarModelsSection
           models={content.carModels}

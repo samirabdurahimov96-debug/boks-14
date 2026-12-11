@@ -3,7 +3,13 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Camera,
+  FileCheck2,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import { formatUzs } from "@/lib/format";
 import type { GuaranteeItem, PromoOffer } from "@/types/domain";
 
@@ -12,6 +18,14 @@ interface WorkshopSectionProps {
   promos: PromoOffer[];
   onSelectPromo: (promoTitle: string, priceUzs: number) => void;
 }
+
+const GUARANTEE_ICONS = [FileCheck2, ShieldCheck, Camera, Zap];
+
+const WORKSHOP_STATS = [
+  { id: "stat-bays", target: 4, suffix: "", label: "Подъёмных поста в работе" },
+  { id: "stat-warranty", target: 12, suffix: " мес", label: "Гарантия по заказ-наряду" },
+  { id: "stat-points", target: 28, suffix: "", label: "Точек проверки ходовой" },
+];
 
 export function WorkshopSection({
   guarantees,
@@ -55,6 +69,26 @@ export function WorkshopSection({
           start: "top 84%",
           once: true,
         },
+      });
+
+      const statEls = root.querySelectorAll<HTMLElement>("[data-stat-target]");
+      statEls.forEach((el) => {
+        const target = Number(el.dataset.statTarget || "0");
+        const suffix = el.dataset.statSuffix || "";
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(obj.val)}${suffix}`;
+          },
+        });
       });
 
       gsap.from(".workshop-guarantee", {
@@ -105,6 +139,25 @@ export function WorkshopSection({
             </p>
           </div>
 
+          <div className="grid grid-cols-3 gap-4 bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-5">
+            {WORKSHOP_STATS.map((stat) => (
+              <div key={stat.id}>
+                <span
+                  data-testid={stat.id}
+                  data-stat-target={stat.target}
+                  data-stat-suffix={stat.suffix}
+                  className="block font-mono text-[26px] sm:text-[30px] leading-none font-medium text-[#16181A] tabular-nums"
+                >
+                  {stat.target}
+                  {stat.suffix}
+                </span>
+                <span className="mt-2 block text-[12px] sm:text-[13px] text-[#4B5057] leading-snug">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <figure className="bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-3">
               <div className="workshop-photo-frame rounded-lg overflow-hidden aspect-[4/3] bg-[#E4E5E2]">
@@ -136,19 +189,29 @@ export function WorkshopSection({
           </div>
 
           <div className="workshop-guarantees-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {guarantees.map((item) => (
-              <div
-                key={item.id}
-                className="workshop-guarantee bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-5"
-              >
-                <h3 className="text-[15px] font-medium text-[#16181A]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.5] text-[#4B5057]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            {guarantees.map((item, idx) => {
+              const Icon = GUARANTEE_ICONS[idx % GUARANTEE_ICONS.length];
+              return (
+                <div
+                  key={item.id}
+                  className="workshop-guarantee group relative overflow-hidden bg-[#F8F8F6] border border-[#16181A]/[0.09] hover:border-[#16181A]/[0.22] rounded-2xl p-5 transition-colors duration-200 ease-workshop"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 inset-y-0 w-[2px] bg-[#1B4DFF] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-300 ease-workshop"
+                  />
+                  <div className="w-9 h-9 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.08] text-[#16181A] group-hover:bg-[#1B4DFF] group-hover:text-white group-hover:border-[#1B4DFF] flex items-center justify-center transition-colors duration-200 ease-workshop">
+                    <Icon size={18} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="mt-4 text-[15px] font-medium text-[#16181A]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.5] text-[#4B5057]">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -164,7 +227,7 @@ export function WorkshopSection({
             {promos.map((promo) => (
               <div
                 key={promo.id}
-                className="workshop-promo py-5 first:pt-2 last:pb-0"
+                className="workshop-promo py-5 px-3 -mx-3 rounded-xl first:pt-3 hover:bg-[#EFEFED]/75 transition-colors duration-150"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h4 className="text-[15px] font-medium text-[#16181A]">

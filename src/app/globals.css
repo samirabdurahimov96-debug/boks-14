@@ -49,7 +49,28 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes workshop-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-workshop-marquee {
+  animation: workshop-marquee 30s linear infinite;
+}
+
+.group:hover .animate-workshop-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-workshop-marquee {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

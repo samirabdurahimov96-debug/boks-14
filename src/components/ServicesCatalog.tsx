@@ -203,10 +203,23 @@ export function ServicesCatalog({
                   delay: Math.min(idx * 0.03, 0.18),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`p-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-150 ease-workshop ${
+                className={`relative p-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-150 ease-workshop ${
                   isSelected ? "bg-[#E4E5E2]/65" : "hover:bg-[#EFEFED]/60"
                 }`}
               >
+                <AnimatePresence>
+                  {isSelected && (
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ scaleY: 0 }}
+                      animate={{ scaleY: 1 }}
+                      exit={{ scaleY: 0 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#1B4DFF] origin-top"
+                    />
+                  )}
+                </AnimatePresence>
+
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h3 className="text-[16px] font-medium text-[#16181A]">
@@ -254,17 +267,23 @@ export function ServicesCatalog({
                         : "bg-[#EFEFED] text-[#16181A] border border-[#16181A]/[0.1] hover:bg-[#E4E5E2]"
                     }`}
                   >
-                    {isSelected ? (
-                      <>
-                        <Check size={16} strokeWidth={1.5} />
-                        Выбрано
-                      </>
-                    ) : (
-                      <>
-                        <Plus size={16} strokeWidth={1.5} />
-                        В расчёт
-                      </>
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={isSelected ? "check" : "plus"}
+                        initial={{ opacity: 0, scale: 0.7 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.7 }}
+                        transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-flex items-center justify-center"
+                      >
+                        {isSelected ? (
+                          <Check size={16} strokeWidth={1.5} />
+                        ) : (
+                          <Plus size={16} strokeWidth={1.5} />
+                        )}
+                      </motion.span>
+                    </AnimatePresence>
+                    <span>{isSelected ? "Выбрано" : "В расчёт"}</span>
                   </button>
                 </div>
               </motion.div>
@@ -279,9 +298,20 @@ export function ServicesCatalog({
         >
           <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#16181A]/[0.08]">
             <div>
-              <h3 className="text-[17px] font-medium text-[#16181A]">
-                Предварительная смета
-              </h3>
+              <div className="flex items-center gap-2">
+                <h3 className="text-[17px] font-medium text-[#16181A]">
+                  Предварительная смета
+                </h3>
+                <motion.span
+                  key={selectedServices.length}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="px-2 py-0.5 rounded-md bg-[#E4E5E2] font-mono text-[12px] text-[#16181A] tabular-nums"
+                >
+                  {selectedServices.length}
+                </motion.span>
+              </div>
               <p className="mt-0.5 text-[13px] text-[#6F757D]">
                 {CAR_CLASS_MULTIPLIER[carClass].label}
               </p>

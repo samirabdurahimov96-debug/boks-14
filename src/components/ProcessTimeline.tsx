@@ -106,13 +106,17 @@ export function ProcessTimeline() {
           {STEPS.map((step) => (
             <article
               key={step.num}
-              className="process-step bg-[#F8F8F6] border border-[#16181A]/[0.09] rounded-2xl p-6 flex flex-col justify-between"
+              className="process-step group relative overflow-hidden bg-[#F8F8F6] border border-[#16181A]/[0.09] hover:border-[#16181A]/[0.24] rounded-2xl p-6 flex flex-col justify-between transition-colors duration-200 ease-workshop"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[2px] bg-[#1B4DFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-workshop"
+              />
               <div>
-                <span className="font-mono text-[13px] font-medium text-[#1B4DFF] tabular-nums">
+                <span className="w-9 h-9 rounded-lg bg-[#EFEFED] border border-[#16181A]/[0.08] font-mono text-[13px] font-medium text-[#1B4DFF] flex items-center justify-center tabular-nums group-hover:bg-[#1B4DFF] group-hover:text-white group-hover:border-[#1B4DFF] transition-colors duration-200 ease-workshop">
                   {step.num}
                 </span>
-                <h3 className="mt-3 text-[18px] font-medium text-[#16181A]">
+                <h3 className="mt-4 text-[18px] font-medium text-[#16181A]">
                   {step.title}
                 </h3>
                 <p className="mt-2.5 text-[14px] leading-[1.55] text-[#4B5057]">
